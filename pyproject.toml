@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "prior-shift-monitor"
+version = "0.1.0"
+description = "Estimates class priors on unlabelled target data (BBSE, calibrated EM), corrects posteriors, and flags shifts that are not label shift."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "prior-shift-monitor contributors" }]
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+prior-shift-monitor = "prior_shift_monitor.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/prior_shift_monitor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
